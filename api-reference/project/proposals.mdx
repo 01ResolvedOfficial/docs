@@ -175,11 +175,118 @@ curl -H "x-api-key: YOUR_KEY" \
 
 ---
 
+## GET /v1/proposal/\{publicKey\}/traders
+
+Returns the wallets that traded a proposal, with their economic exposure and participation in the TWAP window.
+
+**Parameters:** `publicKey` (path, required), `limit`, `page`, `search`, `sortBy`, `sortOrder`
+
+`sortBy` accepts `volume`, `economicExposure`, `passAligned`, `failAligned`, `shareOfVolume`, `tradeCount`, `inTwapWindow`, or `walletAge`. `sortOrder` accepts `DESC` (default) or `ASC`.
+
+<Note>
+  This endpoint is available on Pro, Builder, Enterprise, and data-partner plans.
+</Note>
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/traders?limit=10"
+```
+
+<Accordion title="Example Response">
+```json
+{
+  "meta": {
+    "itemCount": 1,
+    "totalItems": 8,
+    "itemsPerPage": 10,
+    "totalPages": 1,
+    "currentPage": 1
+  },
+  "data": [
+    {
+      "trader": "AWjCySKayUEQFdyBc4zLu7i35BfM3kxAmBxv8qwy1SC5",
+      "passAligned": "1606.55",
+      "failAligned": "12000.90",
+      "economicExposure": "-10394.35",
+      "volume": "13607.45",
+      "shareOfVolume": "43.81",
+      "inTwapWindow": "87.20",
+      "tradeCount": 34,
+      "walletCreationTime": 1715869563
+    }
+  ]
+}
+```
+</Accordion>
+
+| Field | Description |
+|-------|-------------|
+| `passAligned` / `failAligned` | USD-valued volume aligned with the pass or fail outcome. Pass-aligned means pass-market buys plus fail-market sells; fail-aligned is the reverse |
+| `economicExposure` | `passAligned - failAligned`. Positive means net pass-aligned exposure |
+| `volume` | Total USD-valued volume by this wallet |
+| `shareOfVolume` | Wallet share of all valued proposal volume, in % |
+| `inTwapWindow` | Share of this wallet's valued volume inside the TWAP window, in % |
+| `tradeCount` | Number of trades by the wallet, including any trades that could not be valued |
+| `walletCreationTime` | Unix timestamp in seconds for the wallet's first seen creation, or `null` when unknown |
+
+---
+
+## GET /v1/proposal/\{publicKey\}/trade-points
+
+Returns every priced trade in one compact payload for charting, oldest first.
+
+**Parameters:** `publicKey` (path, required)
+
+<Note>
+  This endpoint is available on Pro, Builder, Enterprise, and data-partner plans.
+</Note>
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/trade-points"
+```
+
+<Accordion title="Example Response">
+```json
+{
+  "data": {
+    "quoteSymbol": "USDC",
+    "traders": [
+      "AWjCySKayUEQFdyBc4zLu7i35BfM3kxAmBxv8qwy1SC5"
+    ],
+    "trades": [
+      [1747489283000, 0, "fail", "sell", 194.13, 2.7473, 70.66]
+    ]
+  }
+}
+```
+</Accordion>
+
+Each trade is an array:
+
+| Position | Meaning |
+|----------|---------|
+| `0` | Trade time in milliseconds since the Unix epoch |
+| `1` | Index into the response's `traders` array |
+| `2` | Market: `pass` or `fail` |
+| `3` | Direction: `buy` or `sell` |
+| `4` | Trade value in the quote token |
+| `5` | Price in quote-token units per base token |
+| `6` | Size in base tokens |
+
+Zero-amount or unpriced orders are omitted. Unlike `/traders`, these values are not converted to USD; use `quoteSymbol` for their unit.
+
+---
+
 ## GET /v1/proposal/\{publicKey\}/orders
 
 Returns individual trades for a specific proposal.
 
 **Parameters:** `publicKey` (path, required), `limit`, `page`
+
+<Note>
+  This endpoint is available on Pro, Builder, Enterprise, and data-partner plans.
+</Note>
 
 ```bash
 curl -H "x-api-key: YOUR_KEY" \
