@@ -1,3 +1,32 @@
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/open-sauce-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/open-sauce-one-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/open-sauce-one-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/open-sauce-one-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
@@ -19,4 +48,8 @@ html > body[data-scroll-locked] {
 .dark {
   --color-fd-primary: #18e299;
   --color-fd-ring: #18e299;
+}
+
+body {
+  font-family: 'Open Sauce One', 'Inter', system-ui, sans-serif;
 }
