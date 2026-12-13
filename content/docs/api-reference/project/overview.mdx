@@ -31,6 +31,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Note>
   This endpoint is live but currently returns `null` for all projects. It is intended to resolve the canonical 01Resolved URL for a given project slug.
 </Note>
+
 ---
 
 ## GET /v1/project-overview
@@ -72,6 +73,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `circulatingSupply` | Tokens in circulation excluding locked team allocations. Formula: `total supply - performance package tokens` |
 | `icoPrice` | Token price at time of ICO |
 | `projectSubDescription` | Short one-line tagline for the project |
+
 ---
 
 ## GET /v1/dao/treasury/nav-as-chart
@@ -116,6 +118,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `historical[].tokenPrice` | Spot token price at this point |
 | `historical[].adjustedSupply` | Adjusted supply used for NAV/AS at this point |
 | `historical[].discountPremium` | Premium or discount to NAV/AS in %. Formula: `(tokenPrice − navAs) ÷ navAs × 100`. Positive = premium, negative = discount |
+
 ---
 
 ## GET /v1/dao/treasury/premium-discount-breakdown
@@ -155,6 +158,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `high` / `highAt` | Largest premium in %, and when it occurred |
 
 All percentages use the same convention: positive = trading above NAV/AS (premium), negative = below (discount). The current value is `(spotPrice − navPerAdjustedShare) ÷ navPerAdjustedShare × 100`.
+
 ---
 
 ## GET /v1/project-overview/market-metrics
@@ -209,6 +213,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Warning>
   Despite its name, a **positive** `discount.pct` means the token trades at a **premium** to NAV/AS. Negative means a discount.
 </Warning>
+
 ---
 
 ## GET /v1/growth-feed
@@ -304,6 +309,7 @@ The type, returned as `semantics`, says how a day's value is counted:
 <Note>
   Only projects that publish a Growth Feed return data. Currently that is Laso and P2P (`laso-finance`, `p2p-protocol`). Every other project returns `status: "no_source"` and an empty `metrics` array.
 </Note>
+
 ---
 
 ## GET /v1/dao/overview
@@ -347,6 +353,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `baseToStake` | Governance tokens required to open a proposal. Divide by `10^6` |
 | `twapStartDelaySeconds` | Seconds after market open before TWAP starts (86400 = 24 hours) |
 | `teamSponsoredPassThresholdBps` | Pass threshold for team-sponsored proposals in basis points. Negative values lower the required pass edge |
+
 ---
 
 ## GET /v1/project-overview/legals
@@ -379,6 +386,7 @@ curl -H "x-api-key: YOUR_KEY" \
 |-------|-------------|
 | `type` | Document type (e.g. `Founder Covenant`) |
 | `url` | Link to the legal document |
+
 ---
 
 ## GET /v1/legal-entity

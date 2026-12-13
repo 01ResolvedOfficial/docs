@@ -58,6 +58,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `classifiedStatus` | Classification state: `Unclassified`, `Classified`, or `Needs Review` |
 | `categoryName` / `subCategoryName` | Classification labels once a movement has been reviewed |
 | `entity` | Entity type associated with this movement (e.g. `DAO`) |
+
 ---
 
 ## GET /v1/movement/export/csv
@@ -77,6 +78,7 @@ curl -H "x-api-key: YOUR_KEY" \
 ```
 
 Returns a `text/csv` file with the same fields as `/v1/movement`. Use `-o` to save to a file.
+
 ---
 
 ## GET /v1/movement/\{id\}
@@ -128,6 +130,7 @@ curl -H "x-api-key: YOUR_KEY" \
 |-------|-------------|
 | `type` | Onchain instruction type (e.g. `INITIALIZE_ACCOUNT`, `TRANSFER`) |
 | `source` | Onchain program that executed this instruction |
+
 ---
 
 ## GET /v1/movement/filters/entity
@@ -150,6 +153,7 @@ curl -H "x-api-key: YOUR_KEY" \
 </Accordion>
 
 Returns a flat array of entity types. Projects with a separate operating company return both `DAO` and `OpCo`; DAO-only projects return `DAO` alone. Pass any value back as the `entityType` filter on the movement endpoints.
+
 ---
 
 ## GET /v1/movement/filters/token
@@ -191,6 +195,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `publicKey` | Token mint address on Solana |
 | `symbol` | Token ticker symbol |
 | `usdPrice` | Current USD price of the token |
+
 ---
 
 ## GET /v1/category
@@ -247,6 +252,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `subCategories[].name` | Subcategory label (e.g. `Protocol fees`, `Payroll`) |
 | `subCategories[].direction` | Whether this subcategory is an `Inflow` or `Outflow` |
 | `subCategories[].description` | Human-readable description of the subcategory |
+
 ---
 
 ## GET /v1/dao/movements

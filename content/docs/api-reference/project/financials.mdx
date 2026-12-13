@@ -63,6 +63,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `allowance.drawn` / `allowance.remaining` | How much of this period's allowance has been spent and how much is left, in tokens. The `…Usd` fields give the same in USD |
 | `allowance.periodStart` / `allowance.nextRenewalAt` | When the current allowance period started and when it next renews |
 | `allowance.status` | State of the allowance, e.g. `ok` |
+
 ---
 
 ## GET /v1/dao/treasury
@@ -110,6 +111,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `spendingLimit` | Monthly spend limit in USD |
 
 <Note>Treasury value includes assets held in DAO wallets **and** LP positions. For runway, use `monthsOfRunway` in `/v1/dao/treasury/overview` or `/v1/dao/treasury/runway-breakdown`.</Note>
+
 ---
 
 ## GET /v1/dao/treasury/chart
@@ -138,6 +140,7 @@ curl -H "x-api-key: YOUR_KEY" \
 |-------|-------------|
 | `timestamp` | UTC timestamp for this data point |
 | `value` | Treasury USD value at this timestamp |
+
 ---
 
 ## GET /v1/dao/treasury/nav-as-breakdown
@@ -224,6 +227,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Note>
   The project's own token never counts toward NAV, even when the treasury holds it. It appears in `excludedFromNav` instead, and the matching token balances are subtracted from supply in `supplyAdjustments`.
 </Note>
+
 ---
 
 ## GET /v1/dao/treasury/runway-breakdown
@@ -261,6 +265,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `runwayIncludingLpMonths` | Formula: `(nonNativeTreasuryValueUsd + nonNativeLpValueUsd) ÷ monthlySpendLimitUsd` |
 
 The two treasury inputs add up to NAV: `nonNativeTreasuryValueUsd + nonNativeLpValueUsd = netAssetValueUsd` in `/v1/dao/treasury/nav-as-breakdown`.
+
 ---
 
 ## GET /v1/dao/project-timeline

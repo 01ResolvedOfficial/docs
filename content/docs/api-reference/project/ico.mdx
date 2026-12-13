@@ -39,6 +39,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `unixTimestampStarted` | Unix timestamp when the ICO started |
 | `secondsForLaunch` | Duration of the ICO in seconds (345600 = 4 days) |
 | `icoSupply` | Tokens allocated to the ICO raise |
+
 ---
 
 ## GET /v1/project-overview/ico-contributor
@@ -78,6 +79,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `medianContribution` | Median contribution per wallet in USDC |
 | `minimumRaiseAmount` | Minimum raise threshold in USDC |
 | `fundsAccepted` | Total funds accepted (may be less than committed if oversubscribed) |
+
 ---
 
 ## GET /v1/project-overview/ico-contributor/chart
@@ -107,6 +109,7 @@ curl -H "x-api-key: YOUR_KEY" \
 </Accordion>
 
 Each key is a USDC contribution range. The value is the number of wallets that contributed within that range.
+
 ---
 
 ## GET /v1/project-overview/ico-contributor/ico-list
@@ -133,6 +136,7 @@ curl -H "x-api-key: YOUR_KEY" \
 </Accordion>
 
 Useful for understanding investor base overlap across ownership coin projects.
+
 ---
 
 ## GET /v1/project-overview/ico-contributor/investors

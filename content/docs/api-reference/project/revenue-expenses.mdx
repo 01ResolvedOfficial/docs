@@ -42,6 +42,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `revenue` | Total USD revenue for this period |
 | `details[].source` | Revenue source label (e.g. `Protocol fees`) |
 | `details[].revenue` | USD revenue from this source |
+
 ---
 
 ## GET /v1/dao/total-revenue
@@ -64,6 +65,7 @@ curl -H "x-api-key: YOUR_KEY" \
 }
 ```
 </Accordion>
+
 ---
 
 ## GET /v1/dao/expenses
@@ -101,6 +103,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `expense` | Total USD expenses for this period |
 | `details[].source` | Expense category label |
 | `details[].expense` | USD amount for this category |
+
 ---
 
 ## GET /v1/dao/total-expense

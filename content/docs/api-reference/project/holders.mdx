@@ -67,6 +67,7 @@ Balances are refreshed every 30 minutes. `meta.totalItems` gives the total numbe
 <Note>
   The largest holders are often the project's own accounts, such as treasury wallets, the team vesting program, and liquidity pools. Cross-reference `owner` against `/v1/account?slug=` to separate them from outside holders.
 </Note>
+
 ---
 
 ## GET /v1/project-overview/token-distribution
@@ -100,6 +101,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `allocation` | Category name (e.g. `Public Sale/ICO`, `Team & Investors`, `Liquidity`) |
 | `amount` | Raw token amount for this category |
 | `percentage` | Share of total supply as a percentage |
+
 ---
 
 ## GET /v1/project-overview/performance-package
@@ -141,6 +143,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `claimed` | Tokens already claimed by the team |
 | `cliff.passed` | Whether the vesting cliff date has been reached |
 | `cliff.daysRemaining` | Days until the cliff date |
+
 ---
 
 ## GET /v1/project-overview/tranche-ladder
@@ -196,6 +199,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `multiplier` | Price multiple of ICO price required to unlock |
 | `priceThreshold` | Absolute token price (USD) required to unlock. Formula: `icoPrice × multiplier` |
 | `state` | Current tranche state: `cliff-twap-pending`, `unlocked`, `locked` |
+
 ---
 
 ## GET /v1/project-overview/unlock-schedule

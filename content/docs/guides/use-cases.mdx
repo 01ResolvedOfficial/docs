@@ -27,6 +27,7 @@ curl -H "x-api-key: YOUR_KEY" \
 ```
 
 Returns every proposal that is `live` (trading) or `initiated` (opened, not yet trading), across all projects. `proposalTwapStatus` shows which way a live market is currently leaning. Pass `proposalPublicKey` to `/v1/proposal/{publicKey}/pass-edge` for the exact margin. For every proposal including resolved ones, use `/v1/global-dashboard/decision-markets`.
+
 ---
 
 ## 3. Check if a live proposal is passing
@@ -100,6 +101,7 @@ curl -H "x-api-key: YOUR_KEY" \
 ```
 
 Holdings come from a saved snapshot. Check `holdingsLastUpdate` and refresh it if needed. See [Wallet Analytics](/api-reference/wallet-analytics#keeping-holdings-current).
+
 ---
 
 ## 8. Ownership coin ICO history

@@ -38,6 +38,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `totalValue` | Total USD value across all categories |
 | `categories[].name` | Category label (e.g. `Main`, `LP Positions`) |
 | `categories[].value` | USD value held in this category |
+
 ---
 
 ## GET /v1/dao/list-asset-allocation-breakdown
@@ -80,6 +81,7 @@ curl -H "x-api-key: YOUR_KEY" \
 |-------|-------------|
 | `categories[].accounts` | Individual wallets within this category with their USD values |
 | `categories[].tokens` | Token holdings across all wallets in this category |
+
 ---
 
 ## GET /v1/dao/native-token-accounts

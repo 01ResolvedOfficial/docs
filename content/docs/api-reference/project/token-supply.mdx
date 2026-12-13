@@ -40,6 +40,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `totalBurn` | Cumulative tokens burned |
 | `resultingSupply` | Current net supply. Formula: `totalMint - totalBurn` |
 | `netChange` | Net supply change over the tracked period |
+
 ---
 
 ## GET /v1/dao/token-supply
@@ -85,6 +86,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `usdValue` | USD value of the mint or burn |
 | `signature` | Solana transaction hash (null if not recorded) |
 | `proposal` | Linked governance proposal, if applicable |
+
 ---
 
 ## GET /v1/dao/token-supply/chart

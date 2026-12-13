@@ -46,6 +46,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `entityType` | Classification of the wallet (e.g. `DAO`) |
 | `trackingMode` | Level of tracking applied (`full` or `partial`) |
 | `notes` | Human-readable notes about the wallet's purpose |
+
 ---
 
 ## GET /v1/group
@@ -94,6 +95,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `name` | Top-level group label (e.g. `Treasury`, `Operations`) |
 | `subgroups[].name` | Sub-group label (e.g. `Main`, `LP`, `Payroll`, `Legal`) |
 | `subgroups[].order` | Display order within the group |
+
 ---
 
 ## GET /v1/account
@@ -164,6 +166,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `Program` | Controlled by an onchain program, not a keypair |
 | `Third-party custody` | Held by an external custodian |
 | `Offchain` | Not held onchain (e.g. a bank or exchange account) |
+
 ---
 
 ## GET /v1/account/active
@@ -227,6 +230,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Note>
   `totalValue` excludes the project's own token. A project cannot count treasury-held supply of its own token as backing, so NAV uses this figure rather than the sum of all holdings.
 </Note>
+
 ---
 
 ## GET /v1/account/grouped
@@ -267,6 +271,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `group.key` | Machine-readable group key (e.g. `active`) |
 | `group.label` | Display label for the group (e.g. `Active Accounts`) |
 | `accounts` | Accounts belonging to this group, in display order |
+
 ---
 
 ## GET /v1/account/legacy
@@ -310,6 +315,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `replacedByName` | Name of the account that superseded this one, if any |
 | `proposalTitle` | Governance proposal that authorized the migration, if any |
 | `proposalAddress` | Onchain public key of that proposal. Pass to `/v1/proposal/{publicKey}` |
+
 ---
 
 ## GET /v1/account/\{id\}
@@ -361,6 +367,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `account.contractLink` | Link to the controlling contract, for `Program` custody accounts |
 | `account.replacedBy` | Account that superseded this one, if retired |
 | `account.subGroups` | Group and sub-group assignment from `/v1/group` |
+
 ---
 
 ## GET /v1/account/\{id\}/balance/onchain
@@ -416,6 +423,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Warning>
   `totalValue` here includes the native token, unlike the project-level `totalValue` in `/v1/account/active`. Do not sum this field across accounts to derive NAV.
 </Warning>
+
 ---
 
 ## GET /v1/account/\{id\}/balance/offchain
@@ -442,6 +450,7 @@ curl -H "x-api-key: YOUR_KEY" \
 </Accordion>
 
 Accounts with no recorded off-chain holdings return empty arrays. Most onchain-only projects have none.
+
 ---
 
 ## GET /v1/counterparty
@@ -496,6 +505,7 @@ curl -H "x-api-key: YOUR_KEY" \
 <Note>
   A counterparty can hold multiple addresses. Match movements on any address in `counterpartyAddresses`, not on the first entry alone.
 </Note>
+
 ---
 
 ## GET /v1/counterparty/\{id\}

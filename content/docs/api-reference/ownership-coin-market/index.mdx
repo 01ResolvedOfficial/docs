@@ -43,6 +43,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `marketCapChangePercentage24h` | 24h percentage change in combined market cap |
 | `chart[].timestamp` | UTC timestamp for this hourly data point |
 | `chart[].value` | Combined market cap at this timestamp |
+
 ---
 
 ## GET /v1/global-dashboard/overview/ownership-coins/treasury-value-chart
@@ -78,6 +79,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `treasuryValueLast24h` | Combined treasury value 24 hours ago |
 | `treasuryValueChangePercentage24h` | 24h percentage change in combined treasury value |
 | `chart[].value` | Combined treasury value at this hourly timestamp |
+
 ---
 
 ## GET /v1/global-dashboard/projects-launch
@@ -130,6 +132,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `monthsOfRunway` | Months of runway at current spend rate |
 | `mNAV` | Fully Diluted Market Cap ÷ Net Asset Value. Indicates whether the token trades at a premium or discount to its non-native asset backing |
 | `premDisc` | Spot premium or discount to NAV/AS, as a **ratio**: `0.16` = 16% premium, `-0.25` = 25% discount. Formula: `(Spot Price − NAV/AS) ÷ NAV/AS`. Multiply by 100 for a percentage. Other endpoints, such as `/v1/dao/treasury/overview`, return this as a percentage. |
+
 ---
 
 ## GET /v1/global-dashboard/search

@@ -36,6 +36,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `totalProposals` | Total proposals ever created across all projects |
 | `totalVolume` | Cumulative USD trading volume across all decision markets |
 | `totalTrades` | Total individual trades placed across all decision markets |
+
 ---
 
 ## GET /v1/global-dashboard/projects
@@ -81,6 +82,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `proposalCount` | Total proposals created by this project |
 | `lastProposalStatus` | Status of the most recent proposal: `live` or `resolved` |
 | `lastProposalEndDate` | End date of the most recent proposal |
+
 ---
 
 ## GET /v1/global-dashboard/decision-markets
@@ -131,6 +133,7 @@ curl -H "x-api-key: YOUR_KEY" \
 | `publicKey` | The proposal's onchain public key |
 | `status` | Current state: `live` or `resolved` |
 | `result` | Outcome for resolved proposals: `approved` or `rejected`. Empty string if still live |
+
 ---
 
 ## GET /v1/global-dashboard/projects/decision-markets
