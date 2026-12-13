@@ -1,0 +1,105 @@
+---
+title: "Project Slugs"
+description: "Every tracked project and the slug to use for it in API calls."
+icon: "List"
+---
+
+Use these values in the `slug` query parameter, or the `{slug}` path parameter.
+
+<Note>
+  This page updates automatically from the API, so new listings appear here without a docs release.
+</Note>
+
+---
+
+## Ownership Coins
+
+Projects that launched an ownership coin through MetaDAO, Futardio, or Backable. Full coverage: overview, financials, and decision markets.
+
+| Project | Slug | Token |
+|---------|------|-------|
+| 1609SAT | `1609sat` | SAT |
+| Areal Finance | `areal-finance` | ARL |
+| Avici | `avici` | AVICI |
+| Basket | `basket` | BASKET |
+| Cope | `cope` | COPE |
+| Credible Finance | `credible` | CRED |
+| DeFi Drones | `defi-drones` | DFD |
+| DRAWUP | `drawup` | DRAWUP |
+| Final | `final` | FINAL |
+| Futardio cult | `futardio-cult` | FUTARDIO |
+| Gardenly | `gardenly` | GARDEN |
+| GeSIM | `gesim` | GSIM |
+| HiveBits | `hivebits` | NECTAR |
+| Jurassic Finance | `jurassic-finance` | RAWR |
+| Kimia | `kimia` | KIMIA |
+| Laso Finance | `laso-finance` | LASO |
+| LFOWN | `lfown` | LFOWN |
+| Loyal | `loyal` | LOYAL |
+| MetaDAO | `metadao` | META |
+| MimiKrew | `mimikrew` | KREW |
+| Mori Finance | `mori-finance` | MORI |
+| Omnipair | `omnipair` | OMFG |
+| ordr.trade | `ordr.trade` | ORDR |
+| Orendal | `orendal` | ORENDAL |
+| P2P Protocol | `p2p-protocol` | P2P |
+| PREDICT | `predict` | PREDICT |
+| Rip Cars | `rip-cars` | CARS |
+| Solomon | `solomon` | SOLO |
+| Superclaw | `superclaw` | SUPER |
+| The Inner Table | `the-inner-table` | POKER |
+| The Syndicate | `the-syndicate` | GANG |
+| Umbra | `umbra` | UMBRA |
+
+---
+
+## Other Tracked DAOs
+
+Projects that use decision markets but did not launch an ownership coin. Covered for decision markets only.
+
+| Project | Slug |
+|---------|------|
+| coal | `coal` |
+| Drift | `drift` |
+| Flash Trade | `flash-trade` |
+| FutureDAO | `futuredao` |
+| IslandDAO | `island-dao` |
+| Jito DAO | `jito-dao` |
+| Kollan House | `kollan-house` |
+| Kyros | `kyros` |
+| Marinade | `marinade` |
+| ORE | `ore` |
+| Sanctum | `sanctum` |
+| Save DAO | `save-dao` |
+
+---
+
+## Wound Down
+
+Projects whose ownership coin has been liquidated or wound down. Historical data remains available. See `/v1/global-dashboard/graveyard-launches` for details.
+
+| Project | Slug | Token | Outcome | Ended |
+|---------|------|-------|---------|-------|
+| ACCRUE | `accrue` | ACCRUE | Liquidated | 2026-11-12 |
+| Paystream | `paystream` | PAYS | Liquidated | 2026-09-08 |
+| ZKLSOL | `zklsol` | ZKFG | Liquidated | 2026-06-20 |
+| Ranger | `ranger` | RNGR | Liquidated | 2026-03-05 |
+| mtnCapital | `mtncapital` | MTN | Liquidated | 2025-09-05 |
+
+---
+
+## Example Usage
+
+```bash
+# MetaDAO treasury overview
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/dao/treasury/overview?slug=metadao"
+
+# Sanctum proposal list
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal?slug=sanctum&status=resolved"
+
+# Drift trading activity
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/trading-activity/drift"
+```

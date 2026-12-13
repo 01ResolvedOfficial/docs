@@ -18,3 +18,4 @@
 .mintlify/
 .next/
 node_modules/
+.source/
