@@ -2,21 +2,21 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "01Resolved",
-  "og": {
-    "image": "/og-image.png"
+  "seo": {
+    "metatags": {
+      "og:image": "/og-image.png"
+    }
   },
   "colors": {
     "primary": "#0A0A0A",
     "light": "#4A4A4A",
     "dark": "#0A0A0A"
   },
-  "font": {
-    "headings": {
-      "family": "Open Sauce One"
-    },
-    "body": {
-      "family": "Open Sauce One"
-    }
+  "fonts": {
+    "family": "Open Sauce One",
+    "source": "/fonts/open-sauce-one-latin-400-normal.woff2",
+    "format": "woff2",
+    "weight": 400
   },
   "favicon": {
     "light": "/favicon-light.svg",
@@ -140,7 +140,7 @@
         {
           "anchor": "Telegram",
           "href": "https://t.me/Official01Resolved",
-          "icon": "telegram"
+          "icon": "/images/telegram.svg"
         }
       ]
     }
@@ -148,8 +148,7 @@
   "footer": {
     "socials": {
       "website": "https://www.01resolved.com",
-      "x": "https://x.com/01Resolved",
-      "telegram": "https://t.me/Official01Resolved"
+      "x": "https://x.com/01Resolved"
     }
   },
   "redirects": [
