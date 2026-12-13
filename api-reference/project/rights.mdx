@@ -1,0 +1,122 @@
+---
+title: "Rights"
+description: "Published ownership rights, control, and revenue-path records for a project."
+icon: "file-contract"
+---
+
+The Rights endpoints return only published records. Draft and withdrawn records are never returned by the current-record endpoint.
+
+---
+
+## GET /v1/ownership-records
+
+Returns the project's latest published rights record.
+
+**Parameters:** `slug` (required)
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/ownership-records?slug=solomon"
+```
+
+<Accordion title="Example Response">
+```json
+{
+  "data": {
+    "slug": "solomon",
+    "record": {
+      "headline": "",
+      "summary": "SOLO's claim on Solomon runs through the DAO treasury.",
+      "revenuePolicy": {
+        "status": "documented",
+        "detail": "A published policy sets how revenue reaches the treasury.",
+        "source": "Token Transparency Filing",
+        "url": "https://example.com/filing"
+      },
+      "holder": [
+        {
+          "key": "Governance rights",
+          "status": "yes",
+          "value": "Through governance only",
+          "brief": "Holders decide through proposals in decision markets.",
+          "sub": "The full statement shown in the row panel.",
+          "source": "Token Transparency Filing, section 3",
+          "url": "https://example.com/filing"
+        }
+      ],
+      "control": [],
+      "sources": [],
+      "paths": []
+    },
+    "ownershipReviewedOn": "2026-10-15",
+    "valuePathsReviewedOn": "2026-10-15",
+    "publishedAt": "2026-10-15T08:00:00.000Z"
+  }
+}
+```
+</Accordion>
+
+Returns `404` when the project has no published record.
+
+| Field | Description |
+|-------|-------------|
+| `record.summary` | Short published summary of the token's claim |
+| `record.revenuePolicy` | Whether a documented policy sets how revenue reaches the treasury. Older records may not include this field |
+| `record.holder` | What the token gives holders. Each row has a standard `key`, `status` (`yes`, `conditional`, `none`, or `unreviewed`), statements, and source links |
+| `record.control` | Who controls the entity, intellectual property, treasury, token, and product |
+| `record.sources` | Where revenue is earned. Source `id`s are referenced by `paths[].sourceId` |
+| `record.paths` | How revenue moves from each source, including intermediate accounts, destination, effect, evidence, and remittance policy |
+| `ownershipReviewedOn` / `valuePathsReviewedOn` | When the ownership and value-path sections were last reviewed |
+| `publishedAt` | When this version was published |
+
+### Rights path fields
+
+Each item in `record.paths` describes one revenue path:
+
+| Field | Description |
+|-------|-------------|
+| `rule` / `basis` | How much value moves and who sets that rule: `contract`, `governance`, `policy`, `discretion`, or `unknown` |
+| `frequency` / `frequencyNote` | How often value moves: `continuous`, `scheduled`, `triggered`, `one-off`, or `unknown` |
+| `via` | Accounts or entities the value passes through, in order |
+| `destination` / `effect` | Where the value lands and its effect, such as `Held by treasury`, `Bought on market`, `Burned`, or `Distributed to holders` |
+| `state` | `reported` when seen happening, or `planned` when announced but not live |
+| `remittance` | How value gets from where it lands to the DAO treasury, including cadence, amount, settlement asset, documentation, and whether a transfer has been seen onchain |
+| `evidence` / `evidenceUrl` / `moreEvidence` | Public evidence for the path |
+
+---
+
+## GET /v1/ownership-records/history
+
+Lists every time the project's rights record was published or withdrawn, newest first. Each entry includes the record exactly as it was published then, so versions can be compared.
+
+**Parameters:** `slug` (required)
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/ownership-records/history?slug=solomon"
+```
+
+<Accordion title="Example Response">
+```json
+{
+  "data": [
+    {
+      "id": 5272575,
+      "action": "publish",
+      "at": "2026-10-15T08:00:00.000Z",
+      "by": "01Resolved",
+      "record": {
+        "headline": "",
+        "summary": "SOLO's claim on Solomon runs through the DAO treasury.",
+        "holder": [],
+        "control": [],
+        "sources": [],
+        "paths": []
+      }
+    }
+  ]
+}
+```
+</Accordion>
+
+`record` is `null` on an `unpublish` entry. The endpoint returns `404` when the project has never published a record.

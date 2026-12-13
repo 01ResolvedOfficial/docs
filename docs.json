@@ -69,6 +69,7 @@
                 "icon": "chart-bar",
                 "pages": [
                   "api-reference/project/overview",
+                  "api-reference/project/rights",
                   "api-reference/project/holders",
                   "api-reference/project/ico"
                 ]
