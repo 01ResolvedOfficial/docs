@@ -1,0 +1,128 @@
+---
+title: "Core Concepts"
+description: "Understanding ownership coins, futarchy, NAV, TWAP, and decision markets."
+icon: "BookOpen"
+---
+
+## Ownership Coins
+
+Ownership coins are tokens that give holders verifiable ownership and enforceable rights over an onchain organization. They differ from prior-era tokens because the treasury, IP, mint authority, and major spending decisions are placed under tokenholder-governed market oversight rather than discretionary team control.
+
+01Resolved tracks ownership coins and other onchain ownership assets across the [MetaDAO](https://metadao.fi) and [Backable](https://www.backable.biz) ecosystems and beyond, turning treasury flows, proposal outcomes, decision markets, and wallet-level participation into structured intelligence.
+
+## Futarchy
+
+Futarchy is market-based governance first proposed by economist Robin Hanson and often summarized as "vote on values, bet on beliefs." Instead of tokenholders voting directly on whether a proposal should pass, traders allocate capital between conditional markets for pass and fail outcomes.
+
+In MetaDAO-style implementations, the proposal passes if the pass market prices the organization above the fail market by more than the required threshold during the TWAP window.
+
+## Proposals
+
+A proposal is an onchain governance action submitted to an ownership coin organization. Proposals can authorize treasury spending, buybacks, mints, burns, liquidity changes, acquisitions, liquidation, or other material actions. On 01Resolved, proposals are tracked from creation through market resolution.
+
+## Proposal Status
+
+Proposal status shows where a proposal sits in the ownership coin lifecycle.
+
+| Status | Description |
+|--------|-------------|
+| Initiated | The proposal has been created but has not yet received the required amount of staked native tokens to go live |
+| Live | The staking requirement has been met and the decision market is active |
+| Resolved | The market has completed and the proposal outcome has been determined |
+
+## Decision Markets
+
+A decision market is a pair of conditional markets used to decide a governance proposal. One market prices the organization if the proposal passes, while the other prices the organization if the proposal fails.
+
+Traders buy or sell exposure in each market, and the proposal passes only if the pass market prices the organization above the fail market by more than the required threshold during the TWAP window. The signal is the spread between the two conditional markets, not a token vote.
+
+## TWAP
+
+The TWAP window is the period during which market prices count toward the proposal outcome. Trading before the TWAP window can shape expectations, but it does not determine execution. Only prices during the TWAP window are used to calculate the pass and fail TWAPs that decide whether the proposal passes.
+
+<Note>
+  Pre-TWAP trading shapes expectations, but only TWAP-window pricing counts toward execution.
+</Note>
+
+## Pass Edge
+
+Pass Edge is the percentage spread between the pass TWAP and fail TWAP.
+
+```
+passEdge = ((passTwapPrice - failTwapPrice) / failTwapPrice) × 100
+```
+
+A proposal passes when:
+
+```
+passEdge >= twapThreshold
+```
+
+For example, if `passEdge` is `3.11%` and `twapThreshold` is `-3.00%`, then `twapThresholdMargin` is `6.11%`. The proposal is clearing the approval threshold by 6.11 percentage points.
+
+## Economic Direction
+
+Economic Direction classifies trades by the outcome they economically support, not just by the surface trade type.
+
+<Warning>
+  **Fail-Sell is Pass-aligned.** Selling exposure to the fail outcome pushes the fail market down, which widens the spread in favor of the proposal passing. 01Resolved tilt and conviction metrics classify trades by economic exposure rather than surface trade direction.
+</Warning>
+
+| Direction | Economic Alignment |
+|-----------|-------------------|
+| Pass-Buy | Pass-aligned |
+| Fail-Sell | Pass-aligned |
+| Fail-Buy | Fail-aligned |
+| Pass-Sell | Fail-aligned |
+
+## NAV
+
+01Resolved calculates two related NAV figures:
+
+**NAV** is the total value of non-native assets held by the protocol treasury.
+
+```
+NAV = Treasury Stables + LP Value (non-native side) + Other Non-Native Holdings
+```
+
+**NAV/AS** (NAV per adjusted share) is NAV divided by the adjusted supply. It represents non-native asset backing per economically active token.
+
+```
+NAV/AS = NAV / Adjusted Supply
+
+Adjusted Supply = Total Supply - Protocol-Controlled Tokens - Unvested Allocations
+```
+
+If NAV/AS is greater than spot price, the project is trading at a relative discount. If NAV/AS is less than spot price, the project is trading at a relative premium.
+
+## mNAV
+
+mNAV is fully diluted market capitalization divided by total NAV (non-native asset value). It shows how many times the market is valuing the project relative to its non-native treasury backing.
+
+```
+mNAV = Fully Diluted Market Cap / NAV
+```
+
+An mNAV of 3.0 means the project trades at 3x its non-native asset value.
+
+## Spot Premium / Discount to NAV
+
+The percentage difference between the current token price and NAV per adjusted token supply.
+
+```
+Premium / Discount = (Spot Price - NAV/AS) / NAV/AS
+```
+
+Positive = trading at a premium to non-native asset backing. Negative = trading at a discount.
+
+## OpenBooks
+
+[OpenBooks](https://openbooks.tech) is financial reporting for onchain businesses, built by 01Resolved. It brings a team's wallets, exchange and bank accounts, and existing books into one reviewed record, classifies the activity, and turns it into monthly management and investor reports. The team decides what is shared and with whom.
+
+## Coverage and Methodology Notes
+
+01Resolved data is derived primarily from Solana onchain activity and internal classification systems. Treasury accounts, LP positions, proposal-linked transactions, mints, burns, and known counterparties are classified by 01Resolved.
+
+Offchain assets, liabilities, exchange balances, market maker allocations, bank accounts, or operating company expenses are only included where they are disclosed, project-reported, or otherwise verifiable.
+
+Financial metrics such as NAV, treasury value, runway, premium/discount, and mNAV should be treated as structured intelligence derived from available data, not audited financial statements.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate guides/project-slugs.mdx from the live 01Resolved API.
+"""Regenerate content/docs/guides/project-slugs.mdx from the live 01Resolved API.
 
 Reads API_KEY (required) and API_BASE_URL (default https://api.01resolved.com/v1)
 from the environment. Writes the page only when its content changes, and prints
@@ -15,7 +15,7 @@ from pathlib import Path
 
 BASE = os.environ.get("API_BASE_URL", "https://api.01resolved.com/v1").rstrip("/")
 KEY = os.environ.get("API_KEY")
-PAGE = Path(__file__).resolve().parent.parent / "guides" / "project-slugs.mdx"
+PAGE = Path(__file__).resolve().parent.parent / "content" / "docs" / "guides" / "project-slugs.mdx"
 
 
 def get(path):

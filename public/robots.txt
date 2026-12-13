@@ -1,0 +1,12 @@
+# 01Resolved Docs — open to all crawlers, including AI agents.
+User-agent: *
+Allow: /
+
+# Machine-readable entry points for LLM agents:
+# - /llms.txt       index of all pages with links to markdown versions
+# - /llms-full.txt  entire documentation in one markdown document
+# - any page URL + .md suffix serves markdown (e.g. /essentials/authentication.md)
+# - any page URL served as markdown when requested with Accept: text/markdown
+# - MCP server for tool-using agents: /api/mcp
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,150 @@
+---
+title: "Use Case Guides"
+description: "Copy-paste recipes for common integrations."
+icon: "Map"
+---
+
+---
+
+## 1. Weekly ecosystem snapshot
+
+Get token price, treasury, NAV, mNAV, premium/discount, and runway for every tracked project in a single call.
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/global-dashboard/projects-launch"
+```
+
+Returns every ownership coin with `tokenUsdPrice`, `treasuryValue`, `netAssetValue` (NAV/AS), `mNAV`, `premDisc`, and `monthsOfRunway` for each. `premDisc` is a ratio: multiply by 100 for a percentage. For screens built on these fields, see [NAV/AS Premium & Discount](/guides/nav-premium-discount).
+
+---
+
+## 2. Monitor all active proposals
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/global-dashboard/projects/decision-markets"
+```
+
+Returns every proposal that is `live` (trading) or `initiated` (opened, not yet trading), across all projects. `proposalTwapStatus` shows which way a live market is currently leaning. Pass `proposalPublicKey` to `/v1/proposal/{publicKey}/pass-edge` for the exact margin. For every proposal including resolved ones, use `/v1/global-dashboard/decision-markets`.
+---
+
+## 3. Check if a live proposal is passing
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/pass-edge"
+```
+
+Check `proposalTwapStatus`: `approve`, `reject`, or `pending`. Use `approveRejectTwapDifference` for the current margin.
+
+---
+
+## 4. Full treasury breakdown for a project
+
+```bash
+# Headline: NAV, NAV/AS, runway range, monthly allowance
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/dao/treasury/overview?slug=metadao"
+
+# Detail: every wallet and every token held
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/dao/treasury?slug=metadao"
+```
+
+---
+
+## 5. Get the full text of a proposal
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM"
+```
+
+The `content` field contains the full proposal body in markdown format.
+
+---
+
+## 6. Analyze all trades on a decision market
+
+```bash
+# All trades, paginated
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/orders?limit=100"
+
+# Trade conviction breakdown
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/analytics/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/outcome-strength"
+
+# How conviction changed over time
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/proposal/analytics/FG93KeoUdUmBtTcxWhJZicc6ef824qccpFdesbw2RJjM/conviction-chart"
+```
+
+---
+
+## 7. Look up a wallet
+
+```bash
+# Ownership coin holdings, with value and holder rank
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/trading-activity/special-wallet/holdings?walletPublicKey=JwV3M6PvMykzYeQznSeZA7WdwTvyaXCC4dFWoKvSYZS"
+
+# Every decision market trade by this wallet
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/trading-activity/special-wallet?walletPublicKey=AWjCySKayUEQFdyBc4zLu7i35BfM3kxAmBxv8qwy1SC5"
+
+# ICOs this wallet took part in
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/trading-activity/special-wallet/ico-participation?walletPublicKey=JwV3M6PvMykzYeQznSeZA7WdwTvyaXCC4dFWoKvSYZS"
+```
+
+Holdings come from a saved snapshot. Check `holdingsLastUpdate` and refresh it if needed. See [Wallet Analytics](/api-reference/wallet-analytics#keeping-holdings-current).
+---
+
+## 8. Ownership coin ICO history
+
+```bash
+# Live and recent launches
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/global-dashboard/recent-launches"
+
+# All completed ICOs with return data
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/global-dashboard/completed-launches/info"
+
+# Failed and liquidated launches
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/global-dashboard/graveyard-launches"
+```
+
+---
+
+## 9. Token supply history for a project
+
+```bash
+# Overview: total minted, burned, net supply
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/dao/token-supply/overview?slug=metadao"
+
+# Individual mint/burn events linked to proposals
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/dao/token-supply?slug=metadao"
+```
+
+---
+
+## 10. Operating metrics for a project
+
+```bash
+curl -H "x-api-key: YOUR_KEY" \
+  "https://api.01resolved.com/v1/growth-feed?slug=laso-finance"
+```
+
+Daily volume, transactions, and active users, for projects that publish a Growth Feed. Each metric's `semantics` tells you whether daily values can be added together. See [`/v1/growth-feed`](/api-reference/project/overview).
+
+---
+
+## 11. Screen every coin by premium or discount to NAV/AS
+
+See the [NAV/AS Premium & Discount](/guides/nav-premium-discount) guide for a full screen in Python, plus the checks to run before trusting a discount.

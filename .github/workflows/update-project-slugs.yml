@@ -1,6 +1,6 @@
 name: Update project slugs
 
-# Rebuilds guides/project-slugs.mdx from the live API so new listings
+# Rebuilds content/docs/guides/project-slugs.mdx from the live API so new listings
 # appear in the docs without a manual release. Commits only on change.
 on:
   schedule:
@@ -31,12 +31,12 @@ jobs:
 
       - name: Commit if the list changed
         run: |
-          if git diff --quiet -- guides/project-slugs.mdx; then
+          if git diff --quiet -- content/docs/guides/project-slugs.mdx; then
             echo "No change to the project list."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add guides/project-slugs.mdx
+          git add content/docs/guides/project-slugs.mdx
           git commit -m "Update project slugs from the API"
           git push

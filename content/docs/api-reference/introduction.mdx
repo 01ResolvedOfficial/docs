@@ -1,0 +1,69 @@
+---
+title: "API Reference"
+description: "Complete reference for all 01Resolved API endpoints."
+icon: "Terminal"
+---
+
+## Base URL
+
+```
+https://api.01resolved.com
+```
+
+All endpoints are prefixed with `/v1/`.
+
+## Authentication
+
+Include your API key in the `x-api-key` header on every request.
+
+```bash
+curl -H "x-api-key: YOUR_API_KEY" \
+  "https://api.01resolved.com/v1/dao/treasury/overview?slug=metadao"
+```
+
+## Endpoint Groups
+
+<CardGroup cols={2}>
+  <Card title="Project" icon="building" href="/api-reference/project/overview">
+    Overview, holders and tokenomics, ICO, financials, account registry, movements, and decision markets for a single project.
+  </Card>
+  <Card title="Market Overview" icon="globe" href="/api-reference/ownership-coin-market">
+    Every ownership coin with price, NAV/AS, premium/discount, and runway, plus market-wide market cap and treasury charts, and search.
+  </Card>
+  <Card title="Launches" icon="rocket" href="/api-reference/ownership-coin-market/launches">
+    Live and recent ICOs, completed raises with returns, and liquidated or wound-down projects.
+  </Card>
+  <Card title="Decision Markets" icon="scale-balanced" href="/api-reference/decision-markets">
+    Aggregate decision market stats, all proposals across all projects, and live market TWAP status.
+  </Card>
+  <Card title="Wallet Analytics" icon="wallet" href="/api-reference/wallet-analytics">
+    Holdings, decision market activity, and ICO participation for any wallet, with on-demand refresh.
+  </Card>
+  <Card title="API Key" icon="key" href="/api-reference/api-key">
+    Look up details about the API key currently in use.
+  </Card>
+</CardGroup>
+
+## How 01Resolved Metrics Should Be Read
+
+01Resolved metrics are designed to make ownership coin activity legible. Treasury value, NAV, mNAV, runway, decision market volume, pass edge, and trader alignment are analytical fields derived from onchain activity and 01Resolved classifications. They are not audited financial statements and should not be read as standalone investment recommendations.
+
+In decision markets, the API distinguishes between outcome, price signal, capital alignment, trader participation, and conviction over time. A proposal passing does not mean it was objectively correct. It means the market cleared the configured threshold under the rules of that decision market.
+
+## Power Endpoints
+
+The most useful endpoints for common use cases:
+
+| Use Case | Endpoint |
+|----------|----------|
+| Every ownership coin: price, NAV/AS, premium/discount, runway | `GET /v1/global-dashboard/projects-launch` |
+| All live and upcoming proposals right now | `GET /v1/global-dashboard/projects/decision-markets` |
+| Is this live proposal passing? | `GET /v1/proposal/{publicKey}/pass-edge` |
+| Full proposal text | `GET /v1/proposal/{publicKey}` → `content` field |
+| Treasury health for one project | `GET /v1/dao/treasury/overview?slug=` |
+| How a project's NAV/AS is built | `GET /v1/dao/treasury/nav-as-breakdown?slug=` |
+| Live and recent ICOs | `GET /v1/global-dashboard/recent-launches` |
+| Every contributor to a project's ICO | `GET /v1/project-overview/ico-contributor/investors?slug=` |
+| A wallet's ownership coin holdings | `GET /v1/trading-activity/special-wallet/holdings?walletPublicKey=` |
+| All trades for one project ever | `GET /v1/trading-activity/{slug}/trading-activities` |
+| Liquidated / wound-down projects | `GET /v1/global-dashboard/graveyard-launches` |
