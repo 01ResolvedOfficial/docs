@@ -1,6 +1,6 @@
 ---
 title: "API Key"
-description: "Check your current API key configuration."
+description: "Check your current API key configuration and effective plan limits."
 icon: "key"
 ---
 
@@ -8,7 +8,7 @@ icon: "key"
 
 ## GET /v1/api-key/current
 
-Returns information about the API key making the current request.
+Returns information about the API key making the current request, including the effective plan limits enforced for that key.
 
 ```bash
 curl -H "x-api-key: YOUR_KEY" \
@@ -20,7 +20,7 @@ curl -H "x-api-key: YOUR_KEY" \
 {
   "data": {
     "id": 17,
-    "name": "Partner API Key",
+    "name": "Production API Key",
     "description": "Dashboard integration",
     "type": "partner",
     "status": "active",
@@ -29,12 +29,23 @@ curl -H "x-api-key: YOUR_KEY" \
     "planTierId": 2,
     "overagePolicy": "hard_stop",
     "usageAlertThreshold": 80,
-    "allowanceResetsAt": null,
+    "allowanceResetsAt": "2026-10-01T00:00:00.000Z",
     "expiresAt": "2026-12-31T23:59:59.000Z",
     "lastUsedAt": "2026-10-16T05:41:22.000Z",
     "revokedAt": null,
     "createdAt": "2026-09-27T02:13:00.532Z",
-    "updatedAt": "2026-10-16T05:41:22.000Z"
+    "updatedAt": "2026-10-16T05:41:22.000Z",
+    "plan": {
+      "code": "pro",
+      "monthlyRequestQuota": 20000,
+      "rateLimitPerMinute": 60,
+      "concurrency": 3,
+      "maxRowsPerRequest": 100,
+      "paginationDepth": null,
+      "maxHistoryDays": 92,
+      "quotaPeriodStart": "2026-09-01",
+      "quotaPeriodEnd": "2026-10-01"
+    }
   }
 }
 ```
@@ -48,4 +59,14 @@ curl -H "x-api-key: YOUR_KEY" \
 | `keyPrefix` | The first characters of the key, for identifying it without exposing the full key |
 | `expiresAt` | Expiry timestamp, or `null` if the key does not expire |
 | `lastUsedAt` | When the key last made a request |
-| `planTierId`, `overagePolicy`, `usageAlertThreshold`, `allowanceResetsAt` | Your plan and usage allowance |
+| `planTierId`, `overagePolicy`, `usageAlertThreshold`, `allowanceResetsAt` | Stored plan and usage-allowance settings |
+| `plan.code` | Effective plan code after billing state is resolved |
+| `plan.monthlyRequestQuota` | Requests allowed in the current monthly allowance period. `null` means unlimited |
+| `plan.rateLimitPerMinute` | Maximum requests per minute. `null` means unlimited |
+| `plan.concurrency` | Maximum requests in flight at once. `null` means unlimited |
+| `plan.maxRowsPerRequest` | Maximum rows accepted through the `limit` parameter. `null` means unlimited |
+| `plan.paginationDepth` | Maximum page depth. `null` means unlimited |
+| `plan.maxHistoryDays` | How many days back history endpoints may reach. `0` means current-day figures only; `null` means full history |
+| `plan.quotaPeriodStart` / `plan.quotaPeriodEnd` | The current monthly allowance period, when one is open |
+
+`plan` reflects per-key overrides as well as the base plan, so use it as the authoritative limit set for the key.

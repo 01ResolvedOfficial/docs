@@ -4,19 +4,19 @@ description: "Rate limiting, error codes, and response format."
 icon: "gauge-high"
 ---
 
-## Rate Limits
+## Plans and Limits
 
-Rate limits are applied per API key.
+Limits are applied per API key. The public plans are:
 
-| Key Type | Limit |
-|----------|-------|
-| Partner | 600 requests / minute |
+| Plan | Price | Monthly requests | Rate limit | Concurrent requests | Rows per response | History |
+|------|-------|------------------:|-----------:|--------------------:|------------------:|---------|
+| Free | $0 | 1,000 | 10 / minute | 1 | 100 | Current day |
+| Pro | $99 / month, or $990 / year | 20,000 | 60 / minute | 3 | 100 | 92 days |
+| Builder | $249 / month, or $2,490 / year | 500,000 | 300 / minute | 10 | 500 | Full history |
 
-When you exceed the limit the API returns `429 Too Many Requests`. Back off and retry after 60 seconds.
+Enterprise and data-partner limits are arranged individually. Per-key overrides can change any limit, so the effective values for your key are the `plan` object returned by [`GET /v1/api-key/current`](/api-reference/api-key).
 
-<Note>
-  Paid tiers with configurable rate limits per endpoint are available.
-</Note>
+When you exceed the per-minute, concurrency, or monthly allowance limit the API returns `429 Too Many Requests`. Back off and retry after the period named in the error. Requests above the row or pagination caps return `400` or `403` with the maximum in the error response.
 
 ## Response Format
 

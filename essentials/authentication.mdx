@@ -21,15 +21,17 @@ Requests without a valid API key return `401 Unauthorized`.
 
 ## Getting an API Key
 
-<Card title="Request API Access" icon="telegram" href="https://t.me/Official01Resolved">
-  Message the 01Resolved team on Telegram with a brief description of what you are building.
+Create and manage API keys yourself in your 01Resolved account.
+
+<Card title="Open API Access" icon="key" href="https://www.01resolved.com/account/api">
+  Sign in and use the API Keys section to create a key.
 </Card>
 
-Once approved you will receive an API key to include in all requests.
+Paid plans are available on the [pricing page](https://www.01resolved.com/pricing). Your key's effective plan and limits are always the values returned by `/v1/api-key/current`.
 
-## Checking Your Key
+## Checking Your Key and Plan
 
-Use the `/v1/api-key/current` endpoint to verify your key and check its status, plan, and expiry. See [API Key](/api-reference/api-key) for every field.
+Use the `/v1/api-key/current` endpoint to verify your key and check its status, expiry, and effective plan limits. See [API Key](/api-reference/api-key) for every field.
 
 ```bash
 curl -H "x-api-key: YOUR_API_KEY" \
@@ -40,8 +42,7 @@ curl -H "x-api-key: YOUR_API_KEY" \
 {
   "data": {
     "id": 17,
-    "name": "Partner API Key",
-    "description": "Dashboard integration",
+    "name": "Production API Key",
     "type": "partner",
     "status": "active",
     "isActive": true,
@@ -49,16 +50,22 @@ curl -H "x-api-key: YOUR_API_KEY" \
     "planTierId": 2,
     "overagePolicy": "hard_stop",
     "usageAlertThreshold": 80,
-    "allowanceResetsAt": null,
+    "allowanceResetsAt": "2026-10-01T00:00:00.000Z",
     "expiresAt": "2026-12-31T23:59:59.000Z",
     "lastUsedAt": "2026-10-16T05:41:22.000Z",
-    "revokedAt": null,
-    "createdAt": "2026-09-27T02:13:00.532Z",
-    "updatedAt": "2026-10-16T05:41:22.000Z"
+    "plan": {
+      "code": "pro",
+      "monthlyRequestQuota": 20000,
+      "rateLimitPerMinute": 60,
+      "concurrency": 3,
+      "maxRowsPerRequest": 100,
+      "paginationDepth": null,
+      "maxHistoryDays": 92,
+      "quotaPeriodStart": "2026-09-01",
+      "quotaPeriodEnd": "2026-10-01"
+    }
   }
 }
 ```
 
-## Paid Tiers
-
-Paid tiers with higher rate limits and additional features are available.
+In `plan`, a `null` numeric limit means unlimited. `maxHistoryDays: null` means full history; `maxHistoryDays: 0` means current-day figures only. Per-key overrides are already reflected in these values.
